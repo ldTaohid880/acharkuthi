@@ -23,7 +23,14 @@ import { productHref, shopHref } from "@/lib/routes";
 import { getDict } from "@/lib/i18n/dict";
 import { localePath } from "@/lib/i18n/lang";
 import { pickString, pickText, type LocalText } from "@/lib/i18n/pick";
-import { breadcrumbJsonLd, langOf, pageMeta, productJsonLd, realCopy } from "@/lib/seo";
+import {
+  breadcrumbJsonLd,
+  langOf,
+  pageMeta,
+  productJsonLd,
+  realCopy,
+  seoOverride,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import { ProductOg } from "@/components/product-og";
 import { getShareCard } from "@/lib/share-card";
@@ -45,14 +52,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const from = product.variants
     .filter((v) => v.isActive)
     .reduce((m, v) => Math.min(m, v.price), Number.POSITIVE_INFINITY);
+  const seo = seoOverride(lang, product);
   return pageMeta({
-    // The page language's name first; both names, so searches in either script match.
-    title: product.nameBn
-      ? lang === "bn"
-        ? `${product.nameBn} · ${product.name}`
-        : `${product.name} · ${product.nameBn}`
-      : product.name,
+    // Admin's search title, else the page language's name first; both names, so searches in
+    // either script match.
+    title:
+      seo.title ??
+      (product.nameBn
+        ? lang === "bn"
+          ? `${product.nameBn} · ${product.name}`
+          : `${product.name} · ${product.nameBn}`
+        : product.name),
     description:
+      seo.description ??
       realCopy(pickString(lang, product.descriptionBn, product.description)) ??
       (lang === "bn"
         ? `${product.nameBn ?? product.name}, আচারকুঠির ঐতিহ্যবাহী প্রণালীতে তৈরি${Number.isFinite(from) ? `, দাম ${formatTaka(from)} থেকে` : ""}। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।`

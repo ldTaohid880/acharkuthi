@@ -1202,6 +1202,11 @@ const bn = {
     descriptionHelp: "শপে এই ক্যাটাগরি বাছলে শিরোনামের পাশে দেখায়।",
     tagline: "ছোট ট্যাগলাইন",
     taglineHelp: "হেডারের মেনুতে নামের নিচে দেখায়, যেমন: কাঁচা আম।",
+    seo: "গুগলে যেভাবে দেখাবে",
+    seoTitlePh: "শিরোনাম, যেমন: আমের আচার অনলাইন অর্ডার",
+    seoDescPh: "এক-দুই লাইনে এই তাকের কথা",
+    seoHelp:
+      "সার্চ ফলাফলের শিরোনাম {t}/৬০ (শেষে আচারকুঠি নিজে যোগ হয়) · বিবরণ {d}/১৬০ · খালি থাকলে নাম ও বিবরণ দেখায়",
     contentLang: "লেখার ভাষা",
     contentLangEmpty: "খালি",
     image: "ছবি",
@@ -1285,6 +1290,11 @@ const bn = {
     tagline: "ছোট লাইন",
     taglineHelp:
       'হোম পেজের বিশেষ বাছাই কার্ডে নামের নিচে এক লাইন, যেমন "মিষ্টি রসে ডোবানো আস্ত রসুন"',
+    seo: "গুগলে যেভাবে দেখাবে",
+    seoTitlePh: "শিরোনাম, যেমন: রসুনের মোরব্বা, সরিষার তেলে",
+    seoDescPh: "এক-দুই লাইনে পণ্যের কথা, যেমন স্বাদ, তেল, ক্যাশ অন ডেলিভারি",
+    seoHelp:
+      "সার্চ ফলাফলের শিরোনাম {t}/৬০ (শেষে আচারকুঠি নিজে যোগ হয়) · বিবরণ {d}/১৬০ · খালি থাকলে নাম ও বিবরণ দেখায়",
     details: "পণ্যের তথ্য",
     detailsSub: "Product details · খালি ঘর স্টোরে দেখায় না",
     detailsHelpPhone: "খালি ঘর স্টোরে দেখায় না।",
@@ -2778,6 +2788,11 @@ const en: Dict = {
     descriptionHelp: "Shown beside the heading when this category is picked in the shop.",
     tagline: "Short tagline",
     taglineHelp: "Shown under the name in the header menu, e.g. Raw mango.",
+    seo: "How it shows on Google",
+    seoTitlePh: "Title, e.g. Mango achar online",
+    seoDescPh: "One or two lines about this shelf",
+    seoHelp:
+      "Search result title {t}/60 (Acharkuthi is added at the end) · description {d}/160 · empty uses the name and description",
     contentLang: "Text language",
     contentLangEmpty: "empty",
     image: "Image",
@@ -2861,6 +2876,11 @@ const en: Dict = {
     tagline: "Short line",
     taglineHelp:
       'One line under the name on the Home featured card, e.g. "Whole garlic in sweet syrup"',
+    seo: "How it shows on Google",
+    seoTitlePh: "Title, e.g. Garlic morobba in mustard oil",
+    seoDescPh: "One or two lines: taste, oil, cash on delivery",
+    seoHelp:
+      "Search result title {t}/60 (Acharkuthi is added at the end) · description {d}/160 · empty uses the name and description",
     details: "Product details",
     detailsSub: "Empty fields are hidden in the shop",
     detailsHelpPhone: "Empty fields are hidden in the shop.",

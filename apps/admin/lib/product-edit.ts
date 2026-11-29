@@ -44,6 +44,11 @@ export interface EditProduct {
   /** Home featured card line (Bangla); `taglineEn` is the English twin. */
   tagline: string;
   taglineEn: string;
+  /** Search-result title and description; `…Bn` is the Bangla twin. */
+  seoTitle: string;
+  seoTitleBn: string;
+  seoDescription: string;
+  seoDescriptionBn: string;
   ingredients: string;
   ingredientsEn: string;
   flavor: string;
@@ -86,6 +91,10 @@ export const EMPTY_PRODUCT: EditProduct = {
   descriptionBn: "",
   tagline: "",
   taglineEn: "",
+  seoTitle: "",
+  seoTitleBn: "",
+  seoDescription: "",
+  seoDescriptionBn: "",
   ingredients: "",
   ingredientsEn: "",
   flavor: "",
@@ -169,6 +178,10 @@ export async function getProductForEdit(id: number): Promise<EditProduct | null>
     descriptionBn: p.descriptionBn ?? "",
     tagline: p.tagline ?? "",
     taglineEn: p.taglineEn ?? "",
+    seoTitle: p.seoTitle ?? "",
+    seoTitleBn: p.seoTitleBn ?? "",
+    seoDescription: p.seoDescription ?? "",
+    seoDescriptionBn: p.seoDescriptionBn ?? "",
     ingredients: p.ingredients ?? "",
     ingredientsEn: p.ingredientsEn ?? "",
     flavor: p.flavor ?? "",

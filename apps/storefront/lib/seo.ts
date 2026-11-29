@@ -27,6 +27,27 @@ export const isPlaceholder = (text: string | null | undefined) =>
 export const realCopy = (text: string | null | undefined) =>
   isPlaceholder(text) ? undefined : (text ?? undefined);
 
+/** A product's or shelf's own search-result text from admin (owner, 2026-11-30). */
+export interface SeoFields {
+  seoTitle: string | null;
+  seoTitleBn: string | null;
+  seoDescription: string | null;
+  seoDescriptionBn: string | null;
+}
+
+/**
+ * The page language's admin search title and description, each only when filled in and real.
+ * No fallback to the other language: an empty field keeps the page's own automatic text, which
+ * is already in the right language.
+ */
+export function seoOverride(lang: Lang, f: SeoFields): { title?: string; description?: string } {
+  const title = realCopy((lang === "bn" ? f.seoTitleBn : f.seoTitle)?.trim() || null);
+  const description = realCopy(
+    (lang === "bn" ? f.seoDescriptionBn : f.seoDescription)?.trim() || null,
+  );
+  return { ...(title ? { title } : {}), ...(description ? { description } : {}) };
+}
+
 interface PageMetaInput {
   /** Page title without the "| Acharkuthi" suffix (the root layout's template adds it). */
   title: string;

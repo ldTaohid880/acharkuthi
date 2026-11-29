@@ -92,6 +92,11 @@ interface FormState {
   /** Home featured card line, Bangla; `taglineEn` English. */
   tagline: string;
   taglineEn: string;
+  /** Search-result title and description; `…Bn` Bangla. */
+  seoTitle: string;
+  seoTitleBn: string;
+  seoDescription: string;
+  seoDescriptionBn: string;
   /** Bangla. */
   details: Record<DetailKey, string>;
   detailsEn: Record<DetailKey, string>;
@@ -122,6 +127,10 @@ function fromProduct(p: EditProduct): FormState {
     descriptionBn: p.descriptionBn,
     tagline: p.tagline,
     taglineEn: p.taglineEn,
+    seoTitle: p.seoTitle,
+    seoTitleBn: p.seoTitleBn,
+    seoDescription: p.seoDescription,
+    seoDescriptionBn: p.seoDescriptionBn,
     details: Object.fromEntries(DETAIL_KEYS.map((k) => [k, p[k]])) as Record<DetailKey, string>,
     detailsEn: Object.fromEntries(DETAIL_KEYS.map((k) => [k, p[`${k}En`]])) as Record<
       DetailKey,
@@ -264,6 +273,10 @@ export function ProductForm({
       "descriptionBn",
       "tagline",
       "taglineEn",
+      "seoTitle",
+      "seoTitleBn",
+      "seoDescription",
+      "seoDescriptionBn",
       "isActive",
       "isFeatured",
     ] as const)
@@ -367,6 +380,10 @@ export function ProductForm({
       descriptionBn: f.descriptionBn,
       tagline: f.tagline,
       taglineEn: f.taglineEn,
+      seoTitle: f.seoTitle,
+      seoTitleBn: f.seoTitleBn,
+      seoDescription: f.seoDescription,
+      seoDescriptionBn: f.seoDescriptionBn,
       ...f.details,
       ...(Object.fromEntries(DETAIL_KEYS.map((k) => [`${k}En`, f.detailsEn[k]])) as Record<
         `${DetailKey}En`,
@@ -1022,6 +1039,50 @@ export function ProductForm({
                       className={inputCls()}
                     />
                     <span className={help}>{t.taglineHelp}</span>
+                  </div>
+                  <div className="mt-4 flex flex-col gap-1.5">
+                    <label className={labelCls} htmlFor="pe-seo-title">
+                      {t.seo}
+                    </label>
+                    <input
+                      id="pe-seo-title"
+                      lang={descLang}
+                      value={descLang === "bn" ? f.seoTitleBn : f.seoTitle}
+                      maxLength={60}
+                      placeholder={t.seoTitlePh}
+                      onChange={(e) =>
+                        set(
+                          descLang === "bn"
+                            ? { seoTitleBn: e.target.value }
+                            : { seoTitle: e.target.value },
+                        )
+                      }
+                      className={inputCls()}
+                    />
+                    <textarea
+                      aria-label={t.seoDescPh}
+                      lang={descLang}
+                      value={descLang === "bn" ? f.seoDescriptionBn : f.seoDescription}
+                      maxLength={160}
+                      placeholder={t.seoDescPh}
+                      onChange={(e) =>
+                        set(
+                          descLang === "bn"
+                            ? { seoDescriptionBn: e.target.value }
+                            : { seoDescription: e.target.value },
+                        )
+                      }
+                      className={cn(area, "min-h-16")}
+                    />
+                    <span className={help}>
+                      {fill(t.seoHelp, {
+                        t: digits((descLang === "bn" ? f.seoTitleBn : f.seoTitle).length, lang),
+                        d: digits(
+                          (descLang === "bn" ? f.seoDescriptionBn : f.seoDescription).length,
+                          lang,
+                        ),
+                      })}
+                    </span>
                   </div>
                 </div>
               </section>

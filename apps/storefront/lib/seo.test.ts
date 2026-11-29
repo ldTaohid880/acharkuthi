@@ -7,8 +7,27 @@ vi.mock("@/lib/site-url", () => ({
   absolute: (p: string) => `https://shop.test${p === "/" ? "" : p}`,
 }));
 
-const { faqJsonLd, isPlaceholder, ldJson, pageMeta, productJsonLd, productOgTags } =
+const { faqJsonLd, isPlaceholder, ldJson, pageMeta, productJsonLd, productOgTags, seoOverride } =
   await import("./seo");
+
+describe("seoOverride", () => {
+  const f = {
+    seoTitle: "Garlic morobba in mustard oil",
+    seoTitleBn: "  রসুনের মোরব্বা  ",
+    seoDescription: null,
+    seoDescriptionBn: "সরিষার তেলে ঘরে বানানো।",
+  };
+  it("takes the page language's filled fields, trimmed", () => {
+    expect(seoOverride("bn", f)).toEqual({
+      title: "রসুনের মোরব্বা",
+      description: "সরিষার তেলে ঘরে বানানো।",
+    });
+    expect(seoOverride("en", f)).toEqual({ title: "Garlic morobba in mustard oil" });
+  });
+  it("never borrows the other language and skips blanks and placeholders", () => {
+    expect(seoOverride("en", { ...f, seoTitle: "   ", seoDescription: "[ডামি] text" })).toEqual({});
+  });
+});
 
 describe("isPlaceholder", () => {
   it("flags design placeholders and empty copy", () => {

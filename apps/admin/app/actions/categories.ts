@@ -43,6 +43,10 @@ export async function saveCategory(input: unknown): Promise<CategorySaveResult> 
     taglineBn: d.taglineBn || null,
     imageUrl: d.imageUrl,
     headerImageUrl: d.headerImageUrl,
+    seoTitle: d.seoTitle || null,
+    seoTitleBn: d.seoTitleBn || null,
+    seoDescription: d.seoDescription || null,
+    seoDescriptionBn: d.seoDescriptionBn || null,
     isActive: d.isActive,
   };
   let id = d.id ?? 0;

@@ -14,6 +14,11 @@ export interface CategoryRow {
   /** Header menu line under the name (English / Bangla). */
   tagline: string;
   taglineBn: string;
+  /** Search-result title and description (English / Bangla). */
+  seoTitle: string;
+  seoTitleBn: string;
+  seoDescription: string;
+  seoDescriptionBn: string;
   imageUrl: string | null;
   /** Address the browser can load (seed images are storefront paths). */
   imageSrc: string | null;
@@ -43,6 +48,10 @@ export async function listCategories(): Promise<{ rows: CategoryRow[]; uploads: 
       descriptionBn: c.descriptionBn ?? "",
       tagline: c.tagline ?? "",
       taglineBn: c.taglineBn ?? "",
+      seoTitle: c.seoTitle ?? "",
+      seoTitleBn: c.seoTitleBn ?? "",
+      seoDescription: c.seoDescription ?? "",
+      seoDescriptionBn: c.seoDescriptionBn ?? "",
       imageUrl: c.imageUrl,
       imageSrc: storefrontAsset(c.imageUrl),
       headerImageUrl: c.headerImageUrl,

@@ -537,6 +537,10 @@ function Editor({
     descriptionBn: cat?.descriptionBn ?? "",
     tagline: cat?.tagline ?? "",
     taglineBn: cat?.taglineBn ?? "",
+    seoTitle: cat?.seoTitle ?? "",
+    seoTitleBn: cat?.seoTitleBn ?? "",
+    seoDescription: cat?.seoDescription ?? "",
+    seoDescriptionBn: cat?.seoDescriptionBn ?? "",
     imageUrl: cat?.imageUrl ?? null,
     imageSrc: cat?.imageSrc ?? null,
     headerImageUrl: cat?.headerImageUrl ?? null,
@@ -547,6 +551,7 @@ function Editor({
   const [slugTouched, setSlugTouched] = useState(!!cat);
   const [descLang, setDescLang] = useState<ContentLang>("bn");
   const [tagLang, setTagLang] = useState<ContentLang>("bn");
+  const [seoLang, setSeoLang] = useState<ContentLang>("bn");
   const [tried, setTried] = useState(false);
   const [slugTaken, setSlugTaken] = useState(false);
   /** Which picture is uploading: the shelf image or the Shop header photo. */
@@ -581,6 +586,10 @@ function Editor({
           descriptionBn: f.descriptionBn,
           tagline: f.tagline,
           taglineBn: f.taglineBn,
+          seoTitle: f.seoTitle,
+          seoTitleBn: f.seoTitleBn,
+          seoDescription: f.seoDescription,
+          seoDescriptionBn: f.seoDescriptionBn,
           imageUrl: f.imageUrl,
           headerImageUrl: f.headerImageUrl,
           isActive: f.isActive,
@@ -752,6 +761,57 @@ function Editor({
         </div>,
         undefined,
         t.descriptionHelp,
+      )}
+      {field(
+        "c-seo",
+        t.seo,
+        <div className="flex min-w-0 flex-col gap-2">
+          <ContentLangSwitch
+            value={seoLang}
+            onChange={setSeoLang}
+            missing={{
+              bn: !f.seoTitleBn.trim() && !f.seoDescriptionBn.trim(),
+              en: !f.seoTitle.trim() && !f.seoDescription.trim(),
+            }}
+            label={t.contentLang}
+            missingLabel={t.contentLangEmpty}
+          />
+          <input
+            id="c-seo"
+            lang={seoLang}
+            value={seoLang === "bn" ? f.seoTitleBn : f.seoTitle}
+            maxLength={60}
+            placeholder={t.seoTitlePh}
+            onChange={(e) =>
+              set(seoLang === "bn" ? { seoTitleBn: e.target.value } : { seoTitle: e.target.value })
+            }
+            className={inputCls(false)}
+          />
+          <textarea
+            aria-label={t.seoDescPh}
+            lang={seoLang}
+            value={seoLang === "bn" ? f.seoDescriptionBn : f.seoDescription}
+            maxLength={160}
+            placeholder={t.seoDescPh}
+            onChange={(e) =>
+              set(
+                seoLang === "bn"
+                  ? { seoDescriptionBn: e.target.value }
+                  : { seoDescription: e.target.value },
+              )
+            }
+            className={cn(
+              "border-input focus:border-primary placeholder:text-muted-foreground w-full resize-y rounded-md border bg-white px-3 py-2 text-sm leading-5 shadow-xs outline-none focus:shadow-[0_0_0_3px_var(--ring)]",
+              phone ? "min-h-[72px] text-[15px]" : "min-h-[56px]",
+              layout === "tab" && "text-[15px]",
+            )}
+          />
+        </div>,
+        undefined,
+        fill(t.seoHelp, {
+          t: digits((seoLang === "bn" ? f.seoTitleBn : f.seoTitle).length, lang),
+          d: digits((seoLang === "bn" ? f.seoDescriptionBn : f.seoDescription).length, lang),
+        }),
       )}
     </>
   );

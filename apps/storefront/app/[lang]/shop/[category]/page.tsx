@@ -9,7 +9,7 @@ import { getCategories, getCategoryBySlug, getShopProducts } from "@/lib/queries
 import { shopHref } from "@/lib/routes";
 import { getDict } from "@/lib/i18n/dict";
 import { pickString } from "@/lib/i18n/pick";
-import { breadcrumbJsonLd, langOf, pageMeta, realCopy } from "@/lib/seo";
+import { breadcrumbJsonLd, langOf, pageMeta, realCopy, seoOverride } from "@/lib/seo";
 import { getShareCard } from "@/lib/share-card";
 
 interface Props {
@@ -22,10 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = await langOf(params);
   if (!shelf) return { title: getDict(lang).meta.shop };
   const label = getDict("bn").shelf.label[shelf.slug] ?? `${shelf.nameBn ?? shelf.name} আচার`;
+  const seo = seoOverride(lang, shelf);
   return pageMeta({
-    title: lang === "bn" ? label : `${shelf.name} pickles`,
-    // The shelf's own description from admin, else a plain factual line.
+    title: seo.title ?? (lang === "bn" ? label : `${shelf.name} pickles`),
+    // Admin's search description, else the shelf's own description, else a plain factual line.
     description:
+      seo.description ??
       realCopy(pickString(lang, shelf.descriptionBn, shelf.description)) ??
       (lang === "bn"
         ? `আচারকুঠির ঐতিহ্যবাহী ${label}, ঢাকায় শিলে বাটা মসলায় তৈরি। সাইজ ও দাম টাকায়, সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।`

@@ -42,6 +42,14 @@ export const categories = mysqlTable("categories", {
   imageUrl: varchar("image_url", { length: 500 }),
   /** Wide photo for this shelf's Shop page header (owner, 2026-11-22). Null: the default photo. */
   headerImageUrl: varchar("header_image_url", { length: 500 }),
+  /**
+   * Search-result title and description for this shelf's Shop page (owner, 2026-11-30). English;
+   * each `…Bn` is the Bangla twin. Empty: the page falls back to the name and description.
+   */
+  seoTitle: varchar("seo_title", { length: 80 }),
+  seoTitleBn: varchar("seo_title_bn", { length: 80 }),
+  seoDescription: varchar("seo_description", { length: 200 }),
+  seoDescriptionBn: varchar("seo_description_bn", { length: 200 }),
   sortOrder: int("sort_order").default(0).notNull(),
   isActive: boolean("is_active").default(true).notNull(),
   ...timestamps,
@@ -84,6 +92,14 @@ export const products = mysqlTable(
     packagingEn: text("packaging_en"),
     /** Extra words storefront search matches, e.g. romanized names ("aam kancha") or "jhal spicy". */
     searchTerms: varchar("search_terms", { length: 500 }),
+    /**
+     * Search-result title and description for the product page (owner, 2026-11-30). English;
+     * each `…Bn` is the Bangla twin. Empty: the page falls back to the name and description.
+     */
+    seoTitle: varchar("seo_title", { length: 80 }),
+    seoTitleBn: varchar("seo_title_bn", { length: 80 }),
+    seoDescription: varchar("seo_description", { length: 200 }),
+    seoDescriptionBn: varchar("seo_description_bn", { length: 200 }),
     spiceLevel: tinyint("spice_level").default(0).notNull(), // 0-3 = red chillies of three
     isActive: boolean("is_active").default(true).notNull(),
     isFeatured: boolean("is_featured").default(false).notNull(),

@@ -737,6 +737,12 @@ export function takaToPaisa(input: string): number | null {
 }
 
 const productText = z.string().trim().max(5000);
+/**
+ * Search-result title and description (owner, 2026-11-30). Google shows about 60 and 155
+ * characters; the storefront adds " | আচারকুঠি" to the title itself (DB columns are 80 and 200).
+ */
+const seoTitle = z.string().trim().max(60);
+const seoDescription = z.string().trim().max(160);
 
 /** Product edit (ProductEdit-* boards). Array order is the saved order; missing ids are removed. */
 export const productSaveInput = z.object({
@@ -772,6 +778,11 @@ export const productSaveInput = z.object({
   allergensEn: productText,
   packaging: productText,
   packagingEn: productText,
+  /** Search-result title and description; empty falls back to the name and description. */
+  seoTitle: seoTitle,
+  seoTitleBn: seoTitle,
+  seoDescription: seoDescription,
+  seoDescriptionBn: seoDescription,
   isActive: z.boolean(),
   isFeatured: z.boolean(),
   variants: z
@@ -827,6 +838,11 @@ export const adminCategoryInput = z.object({
   imageUrl: z.string().trim().max(500).nullable(),
   /** Shop page header photo for this shelf; null uses the default. */
   headerImageUrl: z.string().trim().max(500).nullable(),
+  /** Search-result title and description; empty falls back to the name and description. */
+  seoTitle: seoTitle,
+  seoTitleBn: seoTitle,
+  seoDescription: seoDescription,
+  seoDescriptionBn: seoDescription,
   isActive: z.boolean(),
 });
 export type AdminCategoryInput = z.input<typeof adminCategoryInput>;
