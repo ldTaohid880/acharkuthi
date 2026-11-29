@@ -15,6 +15,7 @@ import {
   putProductImage,
   uploadsEnabled,
 } from "@/lib/r2";
+import { pingIndexNow } from "@/lib/indexnow";
 import { requireRole } from "@/lib/require-admin";
 
 export type CategorySaveResult = { ok: true; id: number } | { ok: false; slugTaken: true };
@@ -65,6 +66,7 @@ export async function saveCategory(input: unknown): Promise<CategorySaveResult> 
     id = row.id;
   }
   revalidatePath("/", "layout");
+  pingIndexNow(["/", "/shop", `/shop/${d.slug}`]);
   return { ok: true, id };
 }
 
@@ -80,6 +82,7 @@ export async function reorderCategories(input: unknown): Promise<void> {
         .where(eq(schema.categories.id, id));
   });
   revalidatePath("/", "layout");
+  pingIndexNow(["/", "/shop"]);
 }
 
 /**
@@ -91,12 +94,14 @@ export async function deleteCategory(input: unknown): Promise<void> {
   const { id } = categoryDeleteInput.parse(input);
   const old = await db.query.categories.findFirst({
     where: eq(schema.categories.id, id),
-    columns: { imageUrl: true, headerImageUrl: true },
+    columns: { imageUrl: true, headerImageUrl: true, slug: true },
   });
   await db.delete(schema.categories).where(eq(schema.categories.id, id));
   for (const url of [old?.imageUrl, old?.headerImageUrl])
     if (url) await deleteProductImage(url).catch((e: unknown) => console.error(e));
   revalidatePath("/", "layout");
+  // The deleted shelf's address now 404s; telling the engines drops it from their index sooner.
+  pingIndexNow(["/", "/shop", ...(old ? [`/shop/${old.slug}`] : [])]);
 }
 
 export type CategoryUploadResult =

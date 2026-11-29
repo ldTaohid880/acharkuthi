@@ -11,6 +11,7 @@ import {
   putProductImage,
   uploadsEnabled,
 } from "@/lib/r2";
+import { pingIndexNow } from "@/lib/indexnow";
 import { requireRole } from "@/lib/require-admin";
 
 export interface SaveErrors {
@@ -217,6 +218,18 @@ export async function saveProduct(input: unknown): Promise<SaveResult> {
 
     for (const url of removedUrls) await deleteProductImage(url).catch((e) => console.error(e));
     revalidatePath("/", "layout");
+    const category = d.categoryId
+      ? await db.query.categories.findFirst({
+          where: eq(schema.categories.id, d.categoryId),
+          columns: { slug: true },
+        })
+      : undefined;
+    pingIndexNow([
+      "/",
+      "/shop",
+      `/pickles/${d.slug}`,
+      ...(category ? [`/shop/${category.slug}`] : []),
+    ]);
     return { ok: true, id };
   } catch (e) {
     if (e instanceof Abort) return { ok: false, errors: e.errors };

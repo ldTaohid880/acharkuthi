@@ -39,6 +39,14 @@ export const env = createEnv({
       .string()
       .regex(/^\d{5,20}$/, "digits only")
       .optional(),
+    /**
+     * IndexNow key, public by design: served at /indexnow.txt so search engines can check the
+     * admin's pings (apps/admin/lib/indexnow.ts). Same value in both apps. Unset: the file 404s.
+     */
+    INDEXNOW_KEY: z
+      .string()
+      .regex(/^[A-Za-z0-9-]{8,128}$/, "8-128 letters, digits or dashes")
+      .optional(),
   },
   client: {},
   experimental__runtimeEnv: {},

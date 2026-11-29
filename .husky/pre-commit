@@ -1,0 +1,7 @@
+# Formatting: check staged files only. Never --write: the Tailwind plugin breaks storefront
+# class strings. Fix a reported file by hand, or with `pnpm prettier --write <file>` outside
+# apps/storefront.
+pnpm exec lint-staged
+
+# Lint, types and unit tests, the same tasks CI runs. Turbo's cache skips untouched packages.
+pnpm turbo run lint check-types test --output-logs=errors-only

@@ -31,6 +31,15 @@ export const env = createEnv({
     SMTP_PASS: z.string().min(1).optional(),
     /** Sender, e.g. "আচারকুঠি <shop@acharkuthi.com>". Defaults to SMTP_USER. */
     MAIL_FROM: z.string().min(1).optional(),
+    /**
+     * IndexNow key (lib/indexnow.ts): 8–128 letters, digits or dashes, the same value as the
+     * storefront's. Product and category saves ping Bing and the other IndexNow engines. Unset:
+     * no pings.
+     */
+    INDEXNOW_KEY: z
+      .string()
+      .regex(/^[A-Za-z0-9-]{8,128}$/, "8-128 letters, digits or dashes")
+      .optional(),
     /** First owner account on a fresh database (instrumentation.ts). Remove after first sign-in. */
     BOOTSTRAP_OWNER_EMAIL: z.email().optional(),
     BOOTSTRAP_OWNER_PASSWORD: z.string().min(8).optional(),
